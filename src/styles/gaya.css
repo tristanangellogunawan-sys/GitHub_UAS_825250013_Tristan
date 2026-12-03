@@ -1,0 +1,622 @@
+/* Original Tripzap styles and animation libraries are loaded per page. */
+#root { min-height: 100vh; }
+
+
+/* Shared inner-page banner, matching Tripzap's original breadcumb-area. */
+.tripzap-breadcrumb,
+.tripzap-breadcrumb * { box-sizing: border-box; }
+
+.tripzap-breadcrumb {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 150px 24px 80px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(8, 19, 34, .72), rgba(8, 19, 34, .72)),
+    url("/tripzap-assets/breadcrumb-yacht.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  text-align: center;
+}
+
+.tripzap-breadcrumb__content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.tripzap-breadcrumb h1 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: clamp(36px, 3.2vw, 50px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+}
+
+.tripzap-breadcrumb nav,
+.tripzap-breadcrumb ol {
+  margin: 0;
+  padding: 0;
+}
+
+.tripzap-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  list-style: none;
+  color: #fff;
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tripzap-breadcrumb a {
+  color: #fff;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+
+.tripzap-breadcrumb a:hover {
+  color: #08aeea;
+}
+
+.tripzap-breadcrumb__separator {
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+  line-height: .7;
+}
+
+@media (max-width: 767px) {
+  .tripzap-breadcrumb {
+    min-height: 340px;
+    padding: 100px 18px 55px;
+  }
+  .tripzap-breadcrumb h1 {
+    font-size: 34px;
+  }
+  .tripzap-breadcrumb ol {
+    font-size: 13px;
+  }
+}
+
+
+/* Floating page controls requested for the project assignment. */
+.tripzap-floating-button {
+  position: fixed;
+  bottom: 28px;
+  z-index: 1070;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(25, 20, 55, .22);
+  transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background-color .25s ease;
+}
+.tripzap-floating-button:hover { transform: translateY(-4px) scale(1.04); }
+.tripzap-floating-button:focus-visible { outline: 3px solid rgba(0, 173, 238, .45); outline-offset: 4px; }
+.tripzap-scroll-top {
+  left: 24px;
+  background: #30343b;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+.tripzap-scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.tripzap-scroll-top:hover { background: #00aeea; }
+.tripzap-chat-button {
+  right: 24px;
+  background: #4b0bd6;
+}
+.tripzap-chat-button:hover { background: #3500ad; }
+
+/* Bootstrap modal: restrained style to match the reference task screenshot. */
+.tripzap-chat-modal { z-index: 1085; }
+.modal-backdrop { z-index: 1080; }
+.tripzap-chat-modal .modal-dialog { max-width: 540px; padding: 14px; }
+.tripzap-chat-modal .modal-content {
+  overflow: hidden;
+  border: 1px solid #d8dce3;
+  border-radius: 7px;
+  box-shadow: 0 14px 45px rgba(12, 24, 40, .22);
+}
+.tripzap-chat-modal .modal-header { padding: 14px 18px; border-bottom: 1px solid #e6e9ee; }
+.tripzap-chat-modal .modal-title { color: #26354a; font-size: 17px; font-weight: 600; }
+.tripzap-chat-modal .modal-body { padding: 18px; }
+.tripzap-chat-modal .form-label { display: block; margin-bottom: 6px; color: #27364b; font-size: 13px; font-weight: 500; }
+.tripzap-chat-modal .form-control { min-height: 39px; border-color: #d6dce5; border-radius: 4px; color: #27364b; font-size: 14px; }
+.tripzap-chat-modal textarea.form-control { min-height: 110px; resize: vertical; }
+.tripzap-chat-modal .form-control:focus { border-color: #00aeea; box-shadow: 0 0 0 .2rem rgba(0, 174, 234, .13); }
+.tripzap-chat-modal .modal-footer { padding: 12px 18px; border-top: 1px solid #e6e9ee; }
+.tripzap-chat-modal .btn { border-radius: 4px; font-size: 13px; }
+.tripzap-chat-modal .btn-primary { border-color: #087bd7; background: #087bd7; }
+.tripzap-chat-modal .btn-primary:hover { border-color: #0566b4; background: #0566b4; }
+
+/* Live Tripzap pointer effect; never block clicks and hide outside the viewport. */
+.tripzap-cursor-layer { position: fixed; inset: 0; z-index: 1060; pointer-events: none; }
+.tripzap-cursor-ring, .tripzap-cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+.tripzap-cursor-ring {
+  width: 58px; height: 58px;
+  border: 2px solid #79b900;
+  background: transparent;
+  mix-blend-mode: difference;
+  transition: opacity .18s ease, width .2s ease, height .2s ease, background-color .2s ease;
+}
+.tripzap-cursor-dot {
+  width: 6px; height: 6px;
+  background: #fff;
+  mix-blend-mode: difference;
+  transition: opacity .18s ease, transform .05s linear;
+}
+.tripzap-cursor-ring.is-hidden, .tripzap-cursor-dot.is-hidden { opacity: 0; }
+.tripzap-cursor-ring.is-hovering { width: 72px; height: 72px; background: rgba(121,185,0,.12); border-color: #79b900; }
+.tripzap-cursor-dot.is-hovering { opacity: .35; }
+@media (pointer: coarse) { .tripzap-cursor-layer { display: none; } }
+@media (max-width: 575px) {
+  .tripzap-floating-button { width: 48px; height: 48px; bottom: 18px; }
+  .tripzap-scroll-top { left: 14px; }
+  .tripzap-chat-button { right: 14px; }
+}
+
+
+/* =========================================================
+   FINAL UI FIXES (all routes)
+   1) Replace the missing FontAwesome dropdown glyph with CSS chevrons.
+   2) Keep only the React scroll and chat controls (hide theme/plugin copies).
+   3) Put chat bottom-left and scroll-to-top bottom-right.
+   4) Purple live cursor.
+   5) Compact Bootstrap contact modal matching the assignment screenshot.
+   ========================================================= */
+
+/* Navigation dropdown arrows: the original FontAwesome glyph rendered as boxes
+   when the icon font was not available. Draw arrows without any font dependency. */
+.tripzap-main-menu .menu-item-has-children > a::after,
+.mobile-menu .menu-item-has-children > a::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin-left: 8px !important;
+  border: 0 !important;
+  border-right: 1.5px solid currentColor !important;
+  border-bottom: 1.5px solid currentColor !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-family: inherit !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  opacity: .65 !important;
+  transform: rotate(45deg) translateY(-2px) !important;
+  vertical-align: middle !important;
+}
+.tripzap-main-menu .sub-menu .menu-item-has-children > a::after,
+.mobile-menu .sub-menu .menu-item-has-children > a::after {
+  transform: rotate(-45deg) !important;
+  margin-left: 9px !important;
+}
+
+/* Disable legacy theme controls that duplicate the custom React controls. */
+#scrollUp,
+.hfe-scroll-to-top-wrap,
+.hfe-scroll-to-top,
+.elementor-widget-hfe-scroll-to-top {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Floating controls: exactly two buttons, opposite bottom corners. */
+.tripzap-floating-button {
+  position: fixed !important;
+  bottom: 24px !important;
+  z-index: 1090 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 54px !important;
+  height: 54px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 5px 18px rgba(25,20,55,.24) !important;
+  line-height: 1 !important;
+}
+.tripzap-floating-button svg {
+  display: block !important;
+  width: 23px !important;
+  height: 23px !important;
+  fill: none !important;
+  stroke: #fff !important;
+  stroke-width: 2.1 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.tripzap-chat-button {
+  left: 24px !important;
+  right: auto !important;
+  background: #4b0bd6 !important;
+  color: #fff !important;
+}
+.tripzap-chat-button:hover {
+  background: #3500ad !important;
+}
+.tripzap-scroll-top {
+  left: auto !important;
+  right: 24px !important;
+  background: #30343b !important;
+  color: #fff !important;
+}
+.tripzap-scroll-top:hover {
+  background: #00aeea !important;
+}
+.tripzap-scroll-top svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* The demo chat button is now a white chat-bubble glyph, never an icon-font square. */
+.tripzap-chat-button svg path:first-child {
+  fill: none !important;
+  stroke: #fff !important;
+}
+.tripzap-chat-button svg path + path {
+  stroke: #fff !important;
+}
+
+@media (max-width: 575px) {
+  .tripzap-floating-button {
+    bottom: 18px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .tripzap-chat-button {
+    left: 14px !important;
+    right: auto !important;
+  }
+  .tripzap-scroll-top {
+    right: 14px !important;
+    left: auto !important;
+  }
+}
+
+/* Assignment chat modal: compact form and footer buttons like the supplied sample. */
+.tripzap-chat-modal {
+  z-index: 1105 !important;
+}
+.modal-backdrop {
+  z-index: 1100 !important;
+}
+.tripzap-chat-modal .modal-dialog {
+  width: calc(100% - 28px) !important;
+  max-width: 400px !important;
+  margin: 1.25rem auto !important;
+}
+.tripzap-chat-modal .modal-content {
+  overflow: hidden !important;
+  border: 1px solid #858585 !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.24) !important;
+}
+.tripzap-chat-modal .modal-header {
+  min-height: 42px !important;
+  padding: 7px 10px !important;
+  border-bottom: 1px solid #e7e7e7 !important;
+  background: #fff !important;
+}
+.tripzap-chat-modal .modal-title {
+  margin: 0 !important;
+  color: #555 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+.tripzap-chat-modal .btn-close {
+  flex: 0 0 auto !important;
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  margin: 0 0 0 10px !important;
+  border: 1px solid #a9c7e5 !important;
+  border-radius: 4px !important;
+  background-color: #fff !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+.tripzap-chat-modal .modal-body {
+  padding: 9px 10px 10px !important;
+  background: #fff !important;
+}
+.tripzap-chat-modal .chat-form-field {
+  margin: 0 0 8px !important;
+}
+.tripzap-chat-modal .chat-form-field-message {
+  margin-bottom: 2px !important;
+}
+.tripzap-chat-modal .form-label {
+  display: block !important;
+  margin: 0 0 4px !important;
+  color: #555 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+}
+.tripzap-chat-modal .form-control {
+  display: block !important;
+  width: 100% !important;
+  min-height: 25px !important;
+  padding: 4px 7px !important;
+  border: 1px solid #d8d8d8 !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  color: #555 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,.06) !important;
+}
+.tripzap-chat-modal .form-control::placeholder {
+  color: #888 !important;
+  opacity: 1 !important;
+}
+.tripzap-chat-modal textarea.form-control {
+  min-height: 72px !important;
+  height: 72px !important;
+  resize: vertical !important;
+}
+.tripzap-chat-modal .form-control:focus {
+  border-color: #80bdff !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 2px rgba(0,123,255,.12) !important;
+}
+.tripzap-chat-modal .modal-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  padding: 9px 10px !important;
+  border-top: 1px solid #e5e5e5 !important;
+  background: #fff !important;
+}
+.tripzap-chat-modal .modal-footer .btn {
+  min-height: 25px !important;
+  padding: 4px 9px !important;
+  border-radius: 3px !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  box-shadow: none !important;
+}
+.tripzap-chat-modal .modal-footer .btn-secondary {
+  border-color: #777 !important;
+  background: #777 !important;
+  color: #fff !important;
+}
+.tripzap-chat-modal .modal-footer .btn-primary {
+  border-color: #087bd7 !important;
+  background: #087bd7 !important;
+  color: #fff !important;
+}
+.tripzap-chat-modal .alert {
+  font-size: 11px !important;
+}
+.tripzap-chat-modal .modal-header::before,
+.tripzap-chat-modal .modal-header::after {
+  display: none !important;
+}
+
+/* Site cursor: the ring should stay purple on every page and hover target. */
+.tripzap-cursor-ring {
+  border-color: #772bff !important;
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+}
+.tripzap-cursor-ring.is-hovering {
+  border-color: #772bff !important;
+  background: rgba(119,43,255,.12) !important;
+}
+.tripzap-cursor-dot {
+  background: #772bff !important;
+  mix-blend-mode: normal !important;
+}
+
+
+/* Final precision fixes requested after visual comparison. */
+/* Keep email placeholder identical in size to the name and message placeholders. */
+.tripzap-chat-modal #tripzapChatEmail,
+.tripzap-chat-modal #tripzapChatEmail::placeholder,
+.tripzap-chat-modal #tripzapChatEmail::-webkit-input-placeholder,
+.tripzap-chat-modal #tripzapChatEmail::-moz-placeholder {
+  font-family: Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+
+/* Scroll control is charcoal normally and cyan only while hovered/focused. */
+.tripzap-scroll-top,
+.tripzap-scroll-top:visited,
+.tripzap-scroll-top:active {
+  background-color: #30343b !important;
+  color: #fff !important;
+}
+.tripzap-scroll-top:hover,
+.tripzap-scroll-top:focus-visible {
+  background-color: #00aeea !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   LAST VISUAL FIX — HERO SLICK ARROWS + CHAT EMAIL PLACEHOLDER
+   Keep these as plain CSS glyphs so the controls do not depend
+   on Font Awesome webfonts being present or loading in time.
+   ========================================================= */
+.dreamit-slick-slider .slick-prev,
+.dreamit-slick-slider .slick-next {
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+.dreamit-slick-slider .slick-prev::before,
+.dreamit-slick-slider .slick-next::before {
+  display: flex !important;
+  position: absolute !important;
+  inset: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 38px !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.dreamit-slick-slider .slick-prev::before {
+  content: '\2039' !important;
+}
+
+.dreamit-slick-slider .slick-next::before {
+  content: '\203A' !important;
+}
+
+/* The saved theme has a global input[type=email] rule at 15px.
+   Override the actual field and the placeholder separately so the
+   email hint matches the smaller Name and Message placeholders. */
+.tripzap-chat-modal input#tripzapChatEmail.form-control {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+
+.tripzap-chat-modal input#tripzapChatEmail.form-control::placeholder {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: #888 !important;
+  opacity: 1 !important;
+}
+
+.tripzap-chat-modal input#tripzapChatEmail.form-control::-webkit-input-placeholder {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: #888 !important;
+  opacity: 1 !important;
+}
+
+.tripzap-chat-modal input#tripzapChatEmail.form-control::-moz-placeholder {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: #888 !important;
+  opacity: 1 !important;
+}
+
+.tripzap-chat-modal input#tripzapChatEmail.form-control:-ms-input-placeholder {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: #888 !important;
+}
+
+/* FINAL ICON FIXES — SVG equivalents because the original Flaticon font files
+   were not included in the saved Webpage Complete folders. */
+.icon-box.style-two .icon svg.tripzap-feature-icon {
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  width: 140px !important;
+  height: 140px !important;
+  padding: 52px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: #101010 !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.45 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  vertical-align: middle !important;
+  transition: color .5s ease, transform .5s ease !important;
+}
+.icon-box.style-two:hover .icon svg.tripzap-feature-icon {
+  color: #01ADEE !important;
+}
+
+/* Slick arrows: draw geometric chevrons, centered by position rather than
+   relying on the absent Font Awesome font or its baseline metrics. */
+.dreamit-slick-slider .slick-prev,
+.dreamit-slick-slider .slick-next {
+  display: block !important;
+  width: 80px !important;
+  height: 80px !important;
+  line-height: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+.dreamit-slick-slider .slick-prev::before,
+.dreamit-slick-slider .slick-next::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-right: 2px solid #fff !important;
+  border-bottom: 2px solid #fff !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  transform-origin: center center !important;
+}
+.dreamit-slick-slider .slick-prev::before {
+  transform: translate(-50%, -50%) rotate(135deg) !important;
+}
+.dreamit-slick-slider .slick-next::before {
+  transform: translate(-50%, -50%) rotate(-45deg) !important;
+}

@@ -1,0 +1,3 @@
+Original assets saved from the seven supplied Tripzap Webpage, Complete folders.
+The source-specific CSS/JS files are retained under source/<page>/ for reference.
+Shared images are consolidated in this directory and React data modules use /tripzap-assets/ paths.
